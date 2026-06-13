@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate | NPK</title>
+    <style>
+        body { font-family: 'Open Sans', sans-serif; background: #F1FAEE; padding: 20px; text-align: center; }
+        
+        .donate-card {
+            background: white;
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 { color: #005F73; margin-bottom: 20px; }
+        
+        .amount-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .amount-btn {
+            padding: 15px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .amount-btn.selected {
+            background: #005F73;
+            color: white;
+            border-color: #005F73;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .pay-btn {
+            width: 100%;
+            padding: 15px;
+            background: #EE9B00;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .mpesa-logo {
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="donate-card">
+        <h1>Support a Girl's Future</h1>
+        <p>Your donation helps provide devices and data for underserved youth.</p>
+
+        <div class="amount-options">
+            <div class="amount-btn" onclick="selectAmount(500)">KES 500</div>
+            <div class="amount-btn" onclick="selectAmount(1000)">KES 1000</div>
+            <div class="amount-btn" onclick="selectAmount(2000)">KES 2000</div>
+        </div>
+
+        <input type="tel" id="phone" placeholder="2547XXXXXXX" required>
+        
+        <button class="pay-btn" onclick="initiatePayment()">PAY VIA M-PESA</button>
+        
+        <div class="mpesa-logo">Secured by Safaricom M-Pesa</div>
+    </div>
+
+    <script>
+        let selectedAmount = 0;
+
+        function selectAmount(amount) {
+            selectedAmount = amount;
+            document.querySelectorAll('.amount-btn').forEach(btn => btn.classList.remove('selected'));
+            event.target.classList.add('selected');
+        }
+
+        async function initiatePayment() {
+            const phone = document.getElementById('phone').value;
+            
+            if(!selectedAmount || !phone) {
+                alert("Please select amount and enter phone number.");
+                return;
+            }
+
+            // Send to backend
+            const formData = new FormData();
+            formData.append('phone', phone);
+            formData.append('amount', selectedAmount);
+
+            try {
+                alert("Please check your phone for the M-Pesa prompt...");
+                
+                // Uncomment when backend is ready:
+                // const response = await fetch('http://localhost:8000/api/payments/stk/', { method: 'POST', body: formData });
+                
+            } catch(e) {
+                alert("Error initiating payment");
+            }
+        }
+    </script>
+</body>
+</html>

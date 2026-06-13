@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Portal | NPK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --savannah-blue: #005F73;
+            --sunset-orange: #EE9B00;
+            --bg-off-white: #F1FAEE;
+            --white: #FFFFFF;
+        }
+        
+        body { font-family: 'Open Sans'; background: var(--bg-off-white); margin: 0; padding: 0; }
+        
+        header {
+            background: var(--white);
+            padding: 20px;
+            border-bottom: 3px solid var(--savannah-blue);
+            text-align: center;
+        }
+        
+        h1 { color: var(--savannah-blue); font-family: 'Oswald'; margin: 0; }
+        
+        .container { max-width: 600px; margin: 30px auto; padding: 20px; }
+        
+        .child-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .child-name { font-size: 1.3rem; font-weight: 700; color: var(--savannah-blue); }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat {
+            background: var(--bg-off-white);
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+        }
+        
+        .stat-label { font-size: 0.8rem; color: #666; }
+        .stat-value { font-size: 1.5rem; font-weight: 700; color: var(--savannah-blue); }
+        
+        .attendance-good { color: green; }
+        .attendance-bad { color: red; }
+        
+        .sms-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--sunset-orange);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>NPK | PARENT PORTAL</h1>
+        <p>Track your child's progress</p>
+    </header>
+
+    <div class="container">
+        <!-- Child 1: Amina -->
+        <div class="child-card">
+            <div class="child-name">Amina Ochieng</div>
+            <p>Program: STEM & Coding</p>
+            
+            <div class="stat-grid">
+                <div class="stat">
+                    <div class="stat-label">Average Score</div>
+                    <div class="stat-value">88%</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Attendance</div>
+                    <div class="stat-value attendance-good">95%</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Lessons Completed</div>
+                    <div class="stat-value">24</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Mentor Rating</div>
+                    <div class="stat-value">⭐⭐⭐⭐</div>
+                </div>
+            </div>
+            
+            <br>
+            <button class="sms-btn" onclick="alert('Contact your child\'s mentor: Grace - 0722-123456')">Contact Mentor</button>
+        </div>
+        
+        <!-- Add another child button -->
+        <button class="sms-btn" style="background: var(--savannah-blue);">+ Add Another Child</button>
+    </div>
+
+    <script>
+        // Fetch linked children from API
+        const API_BASE = "http://127.0.0.1:8000/api/v1";
+        
+        window.onload = async function() {
+            // Check parent login
+            const role = localStorage.getItem('user_role');
+            if(role !== 'parent') {
+                window.location.href = "login.html";
+            }
+            
+            // Fetch children
+            // const response = await fetch(`${API_BASE}/parent/children/`);
+            // const children = await response.json();
+            
+            // For now, using static mock data
+        };
+    </script>
+</body>
+</html>

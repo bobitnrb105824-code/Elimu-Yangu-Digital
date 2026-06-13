@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Sign Up | Elimu Yangu Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .logo p {
+            color: #6b7280;
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: #f3f4f6;
+            border-radius: 10px;
+            padding: 4px;
+            margin-bottom: 28px;
+        }
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #6b7280;
+            transition: all 0.25s;
+            border: none;
+            background: none;
+        }
+        .tab.active {
+            background: white;
+            color: #6366f1;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        /* Forms */
+        .form-section { display: none; }
+        .form-section.active { display: block; }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+            color: #1f2937;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #6366f1;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.25s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            color: white;
+        }
+        .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .message.success { background: #d1fae5; color: #065f46; }
+        .message.error   { background: #fee2e2; color: #991b1b; }
+
+        .switch-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.88rem;
+            color: #6b7280;
+        }
+        .switch-link a {
+            color: #6366f1;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .switch-link a:hover { text-decoration: underline; }
+
+        .back-home {
+            text-align: center;
+            margin-top: 16px;
+        }
+        .back-home a {
+            color: #9ca3af;
+            font-size: 0.82rem;
+            text-decoration: none;
+        }
+        .back-home a:hover { color: #6366f1; }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+            color: #9ca3af;
+            font-size: 0.8rem;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="logo">
+        <h1>Elimu Yangu Digital</h1>
+        <p>Nurturing Potential</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <button class="tab active" id="tab-login" onclick="showTab('login')">Log In</button>
+        <button class="tab" id="tab-signup" onclick="showTab('signup')">Sign Up</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="form-section active" id="section-login">
+        <div class="message" id="login-msg"></div>
+
+        <div class="form-group">
+            <label>Username or Email</label>
+            <input type="text" id="login-username" placeholder="Enter your username" autocomplete="username">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password">
+        </div>
+
+        <button class="btn btn-primary" onclick="handleLogin()">Log In</button>
+
+        <div class="switch-link">
+            Don't have an account? <a onclick="showTab('signup')">Sign Up for free</a>
+        </div>
+    </div>
+
+    <!-- SIGN UP FORM -->
+    <div class="form-section" id="section-signup">
+        <div class="message" id="signup-msg"></div>
+
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="signup-username" placeholder="Choose a username" autocomplete="username">
+        </div>
+        <div class="form-group">
+            <label>Create Password</label>
+            <input type="password" id="signup-password" placeholder="Create a password (min 6 chars)" autocomplete="new-password">
+        </div>
+        <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="signup-confirm" placeholder="Repeat your password" autocomplete="new-password">
+        </div>
+
+        <button class="btn btn-primary" onclick="handleSignup()">Create Account</button>
+
+        <div class="switch-link">
+            Already have an account? <a onclick="showTab('login')">Log In</a>
+        </div>
+    </div>
+
+    <div class="back-home">
+        <a href="/static/index.html">← Back to Home</a>
+    </div>
+</div>
+
+<script>
+    // ---- Tab switching ----
+    function showTab(tab) {
+        document.getElementById('section-login').classList.toggle('active', tab === 'login');
+        document.getElementById('section-signup').classList.toggle('active', tab === 'signup');
+        document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+        document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+        hideMessages();
+    }
+
+    // Open signup tab if URL contains #signup
+    if (window.location.hash === '#signup') showTab('signup');
+
+    function showMessage(id, text, type) {
+        const el = document.getElementById(id);
+        el.textContent = text;
+        el.className = `message ${type}`;
+        el.style.display = 'block';
+    }
+    function hideMessages() {
+        ['login-msg','signup-msg'].forEach(id => {
+            const el = document.getElementById(id);
+            el.style.display = 'none';
+        });
+    }
+
+    // ---- LOGIN ----
+    function handleLogin() {
+        const username = document.getElementById('login-username').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        if (!username || !password) {
+            showMessage('login-msg', 'Please fill in all fields.', 'error');
+            return;
+        }
+
+        // Check against localStorage (for users registered via Sign Up)
+        const users = JSON.parse(localStorage.getItem('elimu_users') || '[]');
+        const user = users.find(u => (u.username === username || u.email === username) && u.password === password);
+
+        if (user) {
+            // Save session
+            localStorage.setItem('auth_token', 'local-' + Date.now());
+            localStorage.setItem('username', user.username);
+            localStorage.setItem('user_role', user.role);
+            localStorage.setItem('user_name', user.name);
+
+            showMessage('login-msg', `Welcome back, ${user.name || user.username}! Redirecting…`, 'success');
+            setTimeout(() => {
+                // Check if there's a page to redirect back to
+                const redirect = localStorage.getItem('redirect_after_login');
+                if (redirect) {
+                    localStorage.removeItem('redirect_after_login');
+                    window.location.href = redirect;
+                } else if (user.role === 'mentor') window.location.href = '/static/mentor-dashboard.html';
+                else if (user.role === 'parent') window.location.href = '/static/parent-dashboard.html';
+                else window.location.href = '/static/student-dashboard.html';
+            }, 1200);
+        } else {
+            showMessage('login-msg', 'Incorrect username or password. Please try again.', 'error');
+        }
+    }
+
+    // Allow Enter key on login fields
+    ['login-username','login-password'].forEach(id => {
+        document.getElementById(id).addEventListener('keydown', e => {
+            if (e.key === 'Enter') handleLogin();
+        });
+    });
+
+    // ---- SIGN UP ----
+    function handleSignup() {
+        const username = document.getElementById('signup-username').value.trim();
+        const password = document.getElementById('signup-password').value;
+        const confirm  = document.getElementById('signup-confirm').value;
+
+        if (!username || !password || !confirm) {
+            showMessage('signup-msg', 'Please fill in all fields.', 'error');
+            return;
+        }
+        if (username.length < 3) {
+            showMessage('signup-msg', 'Username must be at least 3 characters.', 'error');
+            return;
+        }
+        if (password.length < 6) {
+            showMessage('signup-msg', 'Password must be at least 6 characters.', 'error');
+            return;
+        }
+        if (password !== confirm) {
+            showMessage('signup-msg', 'Passwords do not match.', 'error');
+            return;
+        }
+
+        // Check for duplicate username
+        const users = JSON.parse(localStorage.getItem('elimu_users') || '[]');
+        if (users.find(u => u.username === username)) {
+            showMessage('signup-msg', 'That username is already taken. Choose another.', 'error');
+            return;
+        }
+
+        // Save new user (default role: student)
+        users.push({ username, password, role: 'student', name: username });
+        localStorage.setItem('elimu_users', JSON.stringify(users));
+
+        showMessage('signup-msg', `Account created! Welcome, ${username}. Switching to login…`, 'success');
+
+        // Auto-fill login and switch tab after a moment
+        setTimeout(() => {
+            document.getElementById('login-username').value = username;
+            document.getElementById('login-password').value = password;
+            showTab('login');
+            showMessage('login-msg', 'Account created! Click Log In to continue.', 'success');
+        }, 1500);
+    }
+
+    // Allow Enter key on last signup field
+    document.getElementById('signup-confirm').addEventListener('keydown', e => {
+        if (e.key === 'Enter') handleSignup();
+    });
+</script>
+
+</body>
+</html>

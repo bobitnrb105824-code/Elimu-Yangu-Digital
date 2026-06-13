@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Elimu Yangu Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root[data-theme="light"] {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --bg-page: #f9fafb;
+            --bg-card: #ffffff;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        :root[data-theme="dark"] {
+            --primary: #818cf8;
+            --primary-dark: #6366f1;
+            --secondary: #f472b6;
+            --bg-page: #111827;
+            --bg-card: #1f2937;
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --border: #374151;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        header {
+            background: var(--bg-card);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .settings-section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .settings-section h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info h3 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .setting-info p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 56px;
+            height: 28px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--border);
+            transition: 0.4s;
+            border-radius: 28px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(28px);
+        }
+
+        /* Language Selector */
+        .lang-selector {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Better hover and active states for language buttons */
+        .lang-btn {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: transform 0.2s;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Elimu Yangu Digital</div>
+            <div class="nav-links">
+                <a href="/static/index.html">Home</a>
+                <a href="/static/subjects.html">Subjects</a>
+                <a href="/static/ai-chat.html">Chatbot</a>
+                <a href="/static/settings.html">Settings</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>⚙️ Settings</h1>
+        <p class="subtitle">Customize your learning experience</p>
+
+        <!-- Appearance Section -->
+        <div class="settings-section">
+            <h2>🎨 Appearance</h2>
+            
+            <div class="setting-item">
+                <div class="setting-info">
+                    <h3>Dark Mode</h3>
+                    <p>Switch between light and dark themes</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Language Section -->
+        <div class="settings-section">
+            <h2>🌍 Language</h2>
+            
+            <div class="setting-item">
+                <div class="setting-info">
+                    <h3>Interface Language</h3>
+                    <p>Choose your preferred language</p>
+                </div>
+                <div class="lang-selector">
+                    <button class="lang-btn active" id="lang-en" onclick="setLanguage('en')">English</button>
+                    <button class="lang-btn" id="lang-sw" onclick="setLanguage('sw')">Kiswahili</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications Section -->
+        <div class="settings-section">
+            <h2>🔔 Notifications</h2>
+            
+            <div class="setting-item">
+                <div class="setting-info">
+                    <h3>Email Notifications</h3>
+                    <p>Receive updates via email</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="emailNotif" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-info">
+                    <h3>SMS Notifications</h3>
+                    <p>Get important alerts via SMS</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="smsNotif" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <button class="save-btn" onclick="saveSettings()">💾 Save Settings</button>
+    </div>
+
+    <script>
+        // Load saved theme on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('elimu_theme') || 'light';
+            const savedLang = localStorage.getItem('elimu_lang') || 'en';
+            const emailNotif = localStorage.getItem('emailNotif') !== 'false';
+            const smsNotif = localStorage.getItem('smsNotif') !== 'false';
+            
+            // Apply theme
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.getElementById('darkModeToggle').checked = savedTheme === 'dark';
+            
+            // Apply language
+            setLanguageButtons(savedLang);
+            
+            // Apply notifications
+            document.getElementById('emailNotif').checked = emailNotif;
+            document.getElementById('smsNotif').checked = smsNotif;
+        });
+
+        // Toggle Dark Mode
+        function toggleDarkMode() {
+            const isDark = document.getElementById('darkModeToggle').checked;
+            const theme = isDark ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('elimu_theme', theme);
+            
+            // Apply to other pages
+            applyThemeGlobally(theme);
+            
+            showNotification(isDark ? '🌙 Dark mode enabled' : '☀️ Light mode enabled');
+        }
+
+        // Set Language
+        function setLanguage(lang) {
+            localStorage.setItem('elimu_lang', lang);
+            setLanguageButtons(lang);
+            
+            // Apply language changes
+            applyLanguageGlobally(lang);
+            
+            showNotification(lang === 'en' ? '🇺🇸 Language set to English' : '🇰🇪 Lugha imebadilishwa kuwa Kiswahili');
+        }
+        
+        function setLanguageButtons(lang) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // Add active class to selected button
+            document.getElementById('lang-' + lang).classList.add('active');
+        }
+
+        // Apply theme globally
+        function applyThemeGlobally(theme) {
+            // Store in localStorage for other pages to use
+            localStorage.setItem('global_theme', theme);
+        }
+
+        // Apply language globally
+        function applyLanguageGlobally(lang) {
+            // Store in localStorage for other pages to use
+            localStorage.setItem('global_lang', lang);
+            
+            // Update current page text if translations exist
+            if (lang === 'sw') {
+                updatePageToKiswahili();
+            } else {
+                updatePageToEnglish();
+            }
+        }
+
+        // Update page text to Kiswahili
+        function updatePageToKiswahili() {
+            document.querySelector('h1').textContent = '⚙️ Mipangilio';
+            document.querySelector('.subtitle').textContent = 'Badilisha mazingira ya kujifunzia';
+            
+            // Appearance section
+            const appearanceH2 = document.querySelector('.settings-section h2');
+            if (appearanceH2.textContent.includes('Appearance')) {
+                appearanceH2.textContent = '🎨 Muonekano';
+            }
+            
+            // Dark mode
+            const darkModeInfo = document.querySelector('.setting-item .setting-info');
+            if (darkModeInfo.querySelector('h3').textContent === 'Dark Mode') {
+                darkModeInfo.querySelector('h3').textContent = 'Hali ya Giza';
+                darkModeInfo.querySelector('p').textContent = 'Badilisha kati ya mandhari mwanga na za giza';
+            }
+            
+            // Language section
+            const languageSection = document.querySelectorAll('.settings-section')[1];
+            languageSection.querySelector('h2').textContent = '🌍 Lugha';
+            const langInfo = languageSection.querySelector('.setting-info');
+            langInfo.querySelector('h3').textContent = 'Lugha ya Kiolesura';
+            langInfo.querySelector('p').textContent = 'Chagua lugha unayopendelea';
+            
+            // Notifications section
+            const notifSection = document.querySelectorAll('.settings-section')[2];
+            notifSection.querySelector('h2').textContent = '🔔 Arifa';
+            const emailInfo = notifSection.querySelectorAll('.setting-item')[0].querySelector('.setting-info');
+            emailInfo.querySelector('h3').textContent = 'Arifa za Barua pepe';
+            emailInfo.querySelector('p').textContent = 'Pokea masasisho kupitia barua pepe';
+            
+            const smsInfo = notifSection.querySelectorAll('.setting-item')[1].querySelector('.setting-info');
+            smsInfo.querySelector('h3').textContent = 'Arifa za SMS';
+            smsInfo.querySelector('p').textContent = 'Pata tahadhari muhimu kupitia SMS';
+            
+            // Save button
+            document.querySelector('.save-btn').textContent = '💾 Hifadhi Mipangilio';
+        }
+
+        // Update page text to English
+        function updatePageToEnglish() {
+            document.querySelector('h1').textContent = '⚙️ Settings';
+            document.querySelector('.subtitle').textContent = 'Customize your learning experience';
+            
+            // Appearance section
+            const appearanceH2 = document.querySelector('.settings-section h2');
+            if (appearanceH2.textContent.includes('Muonekano')) {
+                appearanceH2.textContent = '🎨 Appearance';
+            }
+            
+            // Dark mode
+            const darkModeInfo = document.querySelector('.setting-item .setting-info');
+            if (darkModeInfo.querySelector('h3').textContent === 'Hali ya Giza') {
+                darkModeInfo.querySelector('h3').textContent = 'Dark Mode';
+                darkModeInfo.querySelector('p').textContent = 'Switch between light and dark themes';
+            }
+            
+            // Language section
+            const languageSection = document.querySelectorAll('.settings-section')[1];
+            languageSection.querySelector('h2').textContent = '🌍 Language';
+            const langInfo = languageSection.querySelector('.setting-info');
+            langInfo.querySelector('h3').textContent = 'Interface Language';
+            langInfo.querySelector('p').textContent = 'Choose your preferred language';
+            
+            // Notifications section
+            const notifSection = document.querySelectorAll('.settings-section')[2];
+            notifSection.querySelector('h2').textContent = '🔔 Notifications';
+            const emailInfo = notifSection.querySelectorAll('.setting-item')[0].querySelector('.setting-info');
+            emailInfo.querySelector('h3').textContent = 'Email Notifications';
+            emailInfo.querySelector('p').textContent = 'Receive updates via email';
+            
+            const smsInfo = notifSection.querySelectorAll('.setting-item')[1].querySelector('.setting-info');
+            smsInfo.querySelector('h3').textContent = 'SMS Notifications';
+            smsInfo.querySelector('p').textContent = 'Get important alerts via SMS';
+            
+            // Save button
+            document.querySelector('.save-btn').textContent = '💾 Save Settings';
+        }
+
+        // Save Settings
+        function saveSettings() {
+            // Save notification preferences
+            const emailNotif = document.getElementById('emailNotif').checked;
+            const smsNotif = document.getElementById('smsNotif').checked;
+            
+            localStorage.setItem('emailNotif', emailNotif);
+            localStorage.setItem('smsNotif', smsNotif);
+            
+            const currentLang = localStorage.getItem('elimu_lang') || 'en';
+            const message = currentLang === 'sw' ? '✅ Mipangilio imehifadhiwa!' : '✅ Settings saved successfully!';
+            showNotification(message);
+        }
+
+        // Show Notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Add event listeners for notification toggles
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('emailNotif').addEventListener('change', function() {
+                const message = this.checked ? 
+                    (localStorage.getItem('elimu_lang') === 'sw' ? 'Arifa za barua pepe zimewashwa' : 'Email notifications enabled') :
+                    (localStorage.getItem('elimu_lang') === 'sw' ? 'Arifa za barua pepe zimezimwa' : 'Email notifications disabled');
+                showNotification(message);
+            });
+            
+            document.getElementById('smsNotif').addEventListener('change', function() {
+                const message = this.checked ? 
+                    (localStorage.getItem('elimu_lang') === 'sw' ? 'Arifa za SMS zimewashwa' : 'SMS notifications enabled') :
+                    (localStorage.getItem('elimu_lang') === 'sw' ? 'Arifa za SMS zimezimwa' : 'SMS notifications disabled');
+                showNotification(message);
+            });
+        });
+
+        // Add animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(400px); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(400px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

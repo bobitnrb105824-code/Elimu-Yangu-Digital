@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | NPK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --savannah-blue: #005F73;
+            --sunset-orange: #EE9B00;
+            --light-blue: #94D2BD;
+            --bg-off-white: #F1FAEE;
+            --white: #FFFFFF;
+            --text: #222;
+            --danger: #d32f2f;
+            --success: #388e3c;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Open Sans', sans-serif; }
+        
+        body { background: var(--bg-off-white); color: var(--text); display: flex; min-height: 100vh; }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: var(--savannah-blue);
+            color: white;
+            position: fixed;
+            height: 100%;
+            padding: 20px;
+            display: none; /* Hidden on mobile */
+        }
+
+        @media (min-width: 768px) {
+            .sidebar { display: block; }
+            .main-content { margin-left: 250px; }
+        }
+
+        .sidebar h2 { font-family: 'Oswald'; margin-bottom: 40px; font-size: 1.5rem; }
+        
+        .nav-item {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Main Content */
+        .main-content { flex: 1; padding: 20px; width: 100%; }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .card h3 { font-size: 0.9rem; color: #666; margin-bottom: 10px; }
+        .card .number { font-size: 2.5rem; font-weight: 700; color: var(--savannah-blue); font-family: 'Oswald'; }
+
+        /* Table */
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+        
+        th { background: #f5f5f5; font-weight: 600; font-size: 0.9rem; color: #666; }
+        
+        .status-active { color: var(--success); font-weight: bold; }
+        .status-inactive { color: #999; }
+
+        .action-btn {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-edit { background: var(--light-blue); color: white; border: none; }
+        .btn-danger { background: var(--danger); color: white; border: none; }
+
+        /* Form Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .modal input, .modal select, .modal textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>NPK ADMIN</h2>
+        <div class="nav-item active" onclick="showSection('dashboard')">Dashboard</div>
+        <div class="nav-item" onclick="showSection('students')">Manage Students</div>
+        <div class="nav-item" onclick="showSection('mentors')">Manage Mentors</div>
+        <div class="nav-item" onclick="showSection('reports')">Reports</div>
+        <div class="nav-item" onclick="logout()">Log Out</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <h1>Dashboard Overview</h1>
+            <button class="action-btn btn-edit" style="background: var(--sunset-orange);" onclick="openModal()">+ Add New User</button>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="card-grid">
+            <div class="card">
+                <h3>Total Students</h3>
+                <div class="number" id="totalStudents">124</div>
+            </div>
+            <div class="card">
+                <h3>Active Mentors</h3>
+                <div class="number" id="totalMentors">12</div>
+            </div>
+            <div class="card">
+                <h3>Average Score</h3>
+                <div class="number" id="avgScore">76%</div>
+            </div>
+            <div class="card">
+                <h3>USSD Sessions</h3>
+                <div class="number" id="ussdCount">450</div>
+            </div>
+        </div>
+
+        <!-- Students Table -->
+        <h2>Recent Student Registrations</h2>
+        <br>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Program</th>
+                        <th>Score Avg</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                    <!-- Data injected via JS -->
+                    <tr>
+                        <td>001</td>
+                        <td>Amina Ochieng</td>
+                        <td>STEM & Coding</td>
+                        <td>88%</td>
+                        <td class="status-active">Active</td>
+                        <td>
+                            <button class="action-btn btn-edit">Edit</button>
+                            <button class="action-btn btn-danger">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>002</td>
+                        <td>Grace Wanjiku</td>
+                        <td>Re-entry Support</td>
+                        <td>72%</td>
+                        <td class="status-active">Active</td>
+                        <td>
+                            <button class="action-btn btn-edit">Edit</button>
+                            <button class="action-btn btn-danger">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <h2>Add New User</h2>
+            <form onsubmit="createUser(event)">
+                <label>Role</label>
+                <select id="newUserRole">
+                    <option value="student">Student</option>
+                    <option value="mentor">Mentor</option>
+                    <option value="admin">Admin</option>
+                </select>
+
+                <label>Username</label>
+                <input type="text" id="newUsername" required>
+
+                <label>Email</label>
+                <input type="email" id="newEmail" required>
+
+                <label>Program (if Student)</label>
+                <select id="newProgram">
+                    <option value="stem">STEM & Coding</option>
+                    <option value="literacy">Literacy</option>
+                    <option value="vocational">Vocational</option>
+                </select>
+
+                <div class="modal-buttons">
+                    <button type="button" class="action-btn btn-danger" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="action-btn btn-edit">Create User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = "http://127.0.0.1:8000/api/v1";
+
+        // Check Auth
+        window.onload = function() {
+            const role = localStorage.getItem('user_role');
+            if (role !== 'admin') {
+                window.location.href = "login.html";
+            }
+            loadAdminData();
+        };
+
+        async function loadAdminData() {
+            const token = localStorage.getItem('auth_token');
+
+            try {
+                const response = await fetch(`${API_BASE}/admin/stats/`, {
+                    headers: { 'Authorization': `Token ${token}` }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    // Update Numbers
+                    document.getElementById('totalStudents').innerText = data.total_students;
+                    document.getElementById('totalMentors').innerText = data.total_mentors;
+                    // Update Table...
+                }
+            } catch (e) {
+                console.log("Using static data");
+            }
+        }
+
+        function showSection(id) {
+            alert("Navigate to " + id);
+        }
+
+        // Modal Logic
+        function openModal() { document.getElementById('addModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('addModal').style.display = 'none'; }
+
+        async function createUser(e) {
+            e.preventDefault();
+            const token = localStorage.getItem('auth_token');
+            const data = {
+                username: document.getElementById('newUsername').value,
+                email: document.getElementById('newEmail').value,
+                role: document.getElementById('newUserRole').value,
+                program: document.getElementById('newProgram').value
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/admin/create-user/`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Token ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if(response.ok) {
+                    alert("User created successfully!");
+                    closeModal();
+                    loadAdminData();
+                }
+            } catch(e) {
+                alert("Error creating user");
+            }
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>

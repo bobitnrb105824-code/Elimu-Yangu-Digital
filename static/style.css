@@ -1,0 +1,49 @@
+:root {
+    /* Color Palette */
+    --savannah-blue: #005F73;
+    --sunset-orange: #EE9B00;
+    --bg-off-white: #F1FAEE;
+    --text-dark: #222222;
+}
+
+body {
+    background-color: var(--bg-off-white);
+    font-family: 'Open Sans', sans-serif;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    color: var(--savannah-blue);
+}
+
+.btn-primary {
+    background-color: var(--sunset-orange);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(238, 155, 0, 0.4);
+}
+
+/* Mobile First Grid */
+.program-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .program-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

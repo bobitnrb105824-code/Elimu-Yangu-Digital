@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Physics | Elimu Yangu Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f9fafb;
+            color: #1f2937;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1f2937;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 20px;
+        }
+
+        .subject-header {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+        }
+
+        .subject-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .lesson-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(59, 130, 246, 0.15);
+        }
+
+        .lesson-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .lesson-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .lesson-card p {
+            color: #6b7280;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .lesson-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Elimu Yangu Digital</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="subjects.html">Subjects</a>
+                <a href="student-dashboard.html">Dashboard</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="subject-header">
+            <h1>⚡ Physics</h1>
+            <p>Explore motion, energy, forces & electricity</p>
+            <div style="margin-top: 1rem;">
+                <span>Progress: 0% • 15 Lessons • All Levels</span>
+            </div>
+        </div>
+
+        <h2 style="margin-bottom: 1.5rem;">📚 Available Lessons</h2>
+
+        <div class="lessons-grid">
+            <div class="lesson-card" onclick="startLesson(1)">
+                <div class="lesson-number">1</div>
+                <h3>Introduction to Physics</h3>
+                <p>Measurements, units, and scientific method</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 20 min</span>
+                    <span>📝 8 exercises</span>
+                    <span>🎯 Beginner</span>
+                </div>
+            </div>
+
+            <div class="lesson-card" onclick="startLesson(2)">
+                <div class="lesson-number">2</div>
+                <h3>Motion and Speed</h3>
+                <p>Distance, displacement, speed, and velocity</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 30 min</span>
+                    <span>📝 12 exercises</span>
+                    <span>🎯 Beginner</span>
+                </div>
+            </div>
+
+            <div class="lesson-card" onclick="startLesson(3)">
+                <div class="lesson-number">3</div>
+                <h3>Forces and Newton's Laws</h3>
+                <p>Types of forces and laws of motion</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 35 min</span>
+                    <span>📝 15 exercises</span>
+                    <span>🎯 Intermediate</span>
+                </div>
+            </div>
+
+            <div class="lesson-card" onclick="startLesson(4)">
+                <div class="lesson-number">4</div>
+                <h3>Work, Energy & Power</h3>
+                <p>Energy types, conservation, and calculations</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 40 min</span>
+                    <span>📝 12 exercises</span>
+                    <span>🎯 Intermediate</span>
+                </div>
+            </div>
+
+            <div class="lesson-card" onclick="startLesson(5)">
+                <div class="lesson-number">5</div>
+                <h3>Electricity & Circuits</h3>
+                <p>Current, voltage, resistance, and Ohm's law</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 45 min</span>
+                    <span>📝 18 exercises</span>
+                    <span>🎯 Advanced</span>
+                </div>
+            </div>
+
+            <div class="lesson-card" onclick="startLesson(6)">
+                <div class="lesson-number">6</div>
+                <h3>Light and Optics</h3>
+                <p>Reflection, refraction, lenses, and mirrors</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 35 min</span>
+                    <span>📝 10 exercises</span>
+                    <span>🎯 Advanced</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auth check
+        if (!localStorage.getItem('auth_token')) {
+            localStorage.setItem('redirect_after_login', window.location.href);
+            window.location.href = 'login.html';
+        }
+        function startLesson(lessonNumber) {
+            localStorage.setItem('currentSubject', 'Physics');
+            localStorage.setItem('currentLesson', lessonNumber);
+            window.location.href = 'lesson.html?subject=physics&lesson=' + lessonNumber;
+        }
+    </script>
+</body>
+</html>

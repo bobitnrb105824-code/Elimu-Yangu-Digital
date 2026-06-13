@@ -1,0 +1,909 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Elimu Yangu Digital - Empowering underserved youth through AI-driven personalized education.">
+    <title>Elimu Yangu Digital | AI for Every Learner</title>
+    
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #10b981;
+            --savannah-blue: #005F73;
+            --sunset-orange: #EE9B00;
+            --light-blue: #94D2BD;
+            --bg-off-white: #f9fafb;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg-off-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; display: block; }
+
+        /*  UTILITIES  */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--sunset-orange);
+            margin: 10px auto 0;
+        }
+
+        /*  NAVIGATION */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: none;
+        }
+
+        .nav-links.active {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: var(--white);
+            padding: 20px;
+            box-shadow: 0 4px 5px rgba(0,0,0,0.1);
+            gap: 15px;
+        }
+
+        .menu-toggle {
+            display: block;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--savannah-blue);
+        }
+
+        /*  HERO SECTION  */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 12px;
+            min-width: 150px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .stat-box div:last-child {
+            color: rgba(255,255,255,0.95);
+            font-weight: 500;
+        }
+
+        /*  OIAI SECTION  */
+        .oiai-section {
+            padding: 60px 0;
+            background-color: var(--white);
+        }
+
+        .oiai-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .oiai-content ul {
+            margin-top: 20px;
+        }
+
+        .oiai-content li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .oiai-content li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--sunset-orange);
+            font-weight: bold;
+        }
+
+        .oiai-visual {
+            background: linear-gradient(135deg, var(--light-blue), var(--savannah-blue));
+            height: 300px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /*  PROGRAMS SECTION  */
+        .programs {
+            padding: 60px 0;
+            background-color: var(--bg-off-white);
+        }
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .program-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(99, 102, 241, 0.15);
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-body h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--savannah-blue);
+        }
+
+        /*  CONNECTIVITY SECTION */
+        .connectivity {
+            background-color: var(--savannah-blue);
+            color: var(--white);
+            padding: 60px 0;
+        }
+
+        .connectivity h2 {
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .connectivity p {
+            color: var(--white);
+            opacity: 0.9;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .tech-item {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .tech-item h3 {
+            color: var(--sunset-orange);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+        }
+
+        .tech-item p {
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* --- STORIES SECTION --- */
+        .stories {
+            padding: 60px 0;
+            background-color: var(--white);
+        }
+
+        .story-card {
+            background: var(--bg-off-white);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--sunset-orange);
+        }
+
+        .story-author {
+            font-weight: 700;
+            margin-top: 15px;
+            color: var(--savannah-blue);
+        }
+
+        /* --- GENDER GAP / CTA --- */
+        .gender-gap {
+            background-color: var(--light-orange);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            margin: 0 10px;
+            color: #ccc;
+        }
+
+        /*  FLOATING WHATSAPP  */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /*  MEDIA QUERIES  */
+        @media (min-width: 768px) {
+            .menu-toggle { display: none; }
+            
+            .nav-links {
+                display: flex;
+                gap: 30px;
+            }
+
+            .hero h1 { font-size: 3.5rem; }
+
+            .oiai-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="/static/index.html" class="logo">Elimu Yangu Digital</a>
+                
+                <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="/static/index.html">Home</a></li>
+                    <li><a href="/static/subjects.html">Subjects</a></li>
+                    <li><a href="/static/ai-chat.html">Chatbot</a></li>
+                    <li><a href="#programs">Programs</a></li>
+                    <li><a href="/static/settings.html">Settings</a></li>
+                    <li style="display:flex;gap:8px;align-items:center;">
+                        <a href="/static/login.html" class="btn btn-outline" style="padding:8px 18px;font-size:0.85rem;">Log In</a>
+                        <a href="/static/login.html#signup" class="btn btn-primary" style="padding:8px 18px;font-size:0.85rem;">Sign Up</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Personalized AI Tutoring for Every Learner, Anywhere</h1>
+            <p>Closing the learning gap with 24/7 support. See two years of growth in just six weeks.</p>
+            <a href="#programs" class="btn btn-primary">Explore Programs</a>
+
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <div class="stat-number">2 Years</div>
+                    <div>Learning Gains</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">24/7</div>
+                    <div>AI Support</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">100%</div>
+                    <div>Equity Focused</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OIAI SECTION -->
+    <section id="oiai" class="oiai-section">
+        <div class="container">
+            <h2 class="section-title">Chat with Our AI Assistant</h2>
+            <div class="oiai-grid">
+                <div class="oiai-visual">
+                    <!-- Placeholder for an avatar image -->
+                    <div>
+                        <h3 style="color:white; font-size: 2rem;">💬</h3>
+                        <p>AI Chatbot</p>
+                    </div>
+                </div>
+                <div class="oiai-content">
+                    <p>OIAI is an adaptive digital human teacher designed for Kenya’s unique environment. It doesn't just teach; it connects.</p>
+                    <p>Get instant help with your studies through our AI-powered chatbot. Ask questions about any subject and get helpful, educational responses.</p>
+                    <ul>
+                        <li><strong>Instant Responses:</strong> Get answers to your questions right away.</li>
+                        <li><strong>Multi-Subject Help:</strong> Ask about Math, Science, English, Kiswahili, and more.</li>
+                        <li><strong>24/7 Available:</strong> Chat anytime you need help with your studies.</li>
+                        <li><strong>Easy to Use:</strong> Simple chat interface that works on any device.</li>
+                    </ul>
+                    <br>
+                    <a href="/static/ai-chat.html" class="btn btn-outline">Start Chatting Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAMS SECTION -->
+    <section id="programs" class="programs">
+        <div class="container">
+            <h2 class="section-title">Our Core Programs</h2>
+            <div class="program-grid">
+                <!-- Card 1 -->
+                <div class="program-card">
+                    <div class="card-body">
+                        <h3>STEM & Coding</h3>
+                        <p>Inspired by initiatives like AkiraChix, we offer software development and digital design courses specifically for young women in Nairobi's settlements.</p>
+                        <a href="/static/stem-coding.html" class="btn btn-outline" style="margin-top:15px;">Learn More</a>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="program-card">
+                    <div class="card-body">
+                        <h3>Literacy & Numeracy</h3>
+                        <p>Afterschool homework support utilizing AI to personalize math and English instruction, proven to increase scores significantly.</p>
+                        <a href="/static/literacy.html" class="btn btn-outline" style="margin-top:15px;">Learn More</a>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="program-card">
+                    <div class="card-body">
+                        <h3>Re-entry Support</h3>
+                        <p>Rights-based guidance and acceleration programs to help teenage mothers return to secondary school and build economic independence.</p>
+                        <a href="/static/reentry.html" class="btn btn-outline" style="margin-top:15px;">Learn More</a>
+                    </div>
+                </div>
+                <!-- Card 4 - NEW -->
+                <div class="program-card">
+                    <div class="card-body">
+                        <h3>Soft Skills & Training</h3>
+                        <p>Workshops on communication, leadership, and professional etiquette to bridge the gap between technical skills and employment readiness.</p>
+                        <a href="/static/softskills.html" class="btn btn-outline" style="margin-top:15px;">Learn More</a>
+                    </div>
+                </div>
+                <!-- Card 5 - NEW -->
+                <div class="program-card">
+                    <div class="card-body">
+                        <h3>Art & Creative Industry Hub</h3>
+                        <p>Spaces for talent development in digital arts, music, and traditional crafts like beadwork that can be monetized for economic empowerment.</p>
+                        <a href="/static/creative-hub.html" class="btn btn-outline" style="margin-top:15px;">Learn More</a>
+                    </div>
+                </div>
+                <!-- Card 6 - NEW -->
+                <div class="program-card">
+                    <div class="card-body">
+                        <h3>Reproductive Health & Nutrition</h3>
+                        <p>Private education on sexual health, maternal health, menstrual hygiene management, and nutrition for holistic well-being.</p>
+                        <a href="/static/health-nutrition.html" class="btn btn-outline" style="margin-top:15px;">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRIDGING THE DIVIDE (CONNECTIVITY) -->
+    <section id="connect" class="connectivity">
+        <div class="container">
+            <h2 class="section-title" style="color: white; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 2.5rem; margin-bottom: 1rem;">Bridging the Digital Divide</h2>
+            <p style="text-align:center; max-width: 600px; margin: 0 auto; color: rgba(255,255,255,0.9); font-family: 'Inter', sans-serif; font-size: 1.1rem; line-height: 1.6;">We design for the reality of underserved communities, ensuring no one is left behind due to lack of internet.</p>
+            
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <h3>USSD Technology</h3>
+                    <p>No internet? No problem. Students without data can dial simple short codes (e.g., *344*5#) to check their grades, course progress, and receive text-based lesson summaries.</p>
+                </div>
+                <div class="tech-item">
+                                        <h3>Offline-First LLM</h3>
+                    <p>Our Edge AI architecture allows high-quality tutoring to run on legacy computers and low-end tablets without an active internet connection.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORIES SECTION -->
+    <section id="stories" class="stories">
+        <div class="container">
+            <h2 class="section-title">Success Stories</h2>
+            <div class="story-card">
+                <p>"Before OIAI, I was afraid of math. Now, I help my younger brother with his homework. The AI tutor never gets tired of explaining."</p>
+                <div class="story-author">— Amina, 15, Kibera</div>
+            </div>
+            <div class="story-card">
+                <p>"Elimu Yangu Digital's mentorship program gave me the confidence to return to school after my daughter was born. Now I'm learning coding to become a developer."</p>
+                <div class="story-author">— Grace, 19, Mathare</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GENDER GAP / CTA SECTION -->
+    <section id="gender-gap" class="gender-gap">
+        <div class="container">
+            <h2 style="color:var(--savannah-blue); margin-bottom: 20px;">Closing the Gender Gap in Tech</h2>
+            <p style="color:var(--text-dark); max-width: 700px; margin: 0 auto 30px;">
+                Currently, women occupy fewer than 30% of ICT roles in Kenya. Elimu Yangu Digital is dedicated to flipping this statistic by empowering girls and teenage mothers with digital skills for the future economy.
+            </p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="/static/donate.html" class="btn btn-primary" style="background-color: var(--savannah-blue);">Donate a Device</a>
+                <a href="#volunteer" class="btn btn-outline" style="color: var(--savannah-blue); border-color: var(--savannah-blue);">Become a Mentor</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRAIN THE TRAINER SECTION -->
+    <section class="programs" style="background-color: white;">
+        <div class="container">
+            <h2 class="section-title">Teacher Training & Support</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto;">
+                We recognize that <strong>60% of regional teachers</strong> may lack basic digital skills. Elimu Yangu Digital provides the "Train the Trainer" program. We don't replace teachers; we equip them with AI tools to enhance their teaching capacity.
+            </p>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="/static/training.html" class="btn btn-primary">View Training Modules</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- STAKEHOLDER PORTAL PREVIEW -->
+    <section style="background-color: var(--bg-off-white); padding: 60px 0; text-align: center;">
+        <div class="container">
+            <h2 class="section-title">Stakeholder Portal</h2>
+            <p style="margin-bottom: 30px;">Track progress effortlessly.</p>
+            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                <div style="background: white; padding: 20px; border-radius: 8px; width: 200px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                    <h3 style="font-size: 1.2rem;">Student Login</h3>
+                    <p style="font-size: 0.9rem; margin: 10px 0;">Check grades & chat with OIAI.</p>
+                    <a href="/static/login.html" style="color: var(--sunset-orange); font-weight: bold;">Login &rarr;</a>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 8px; width: 200px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                    <h3 style="font-size: 1.2rem;">Mentor Login</h3>
+                    <p style="font-size: 0.9rem; margin: 10px 0;">Track student progress.</p>
+                    <a href="/static/login.html" style="color: var(--sunset-orange); font-weight: bold;">Login &rarr;</a>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 8px; width: 200px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                    <h3 style="font-size: 1.2rem;">Parent Login</h3>
+                    <p style="font-size: 0.9rem; margin: 10px 0;">SMS updates & attendance.</p>
+                    <a href="/static/login.html" style="color: var(--sunset-orange); font-weight: bold;">Login &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#programs">Programs</a>
+                <a href="#stories">Stories</a>
+                <a href="#contact">Contact</a>
+            </div>
+            
+            <p style="margin-bottom: 20px; font-size: 0.9rem;">
+                <strong>Elimu Yangu Digital</strong><br>
+                Nurturing Potential - Empowering the next generation of innovators.
+            </p>
+            
+            <p style="font-size: 0.9rem; margin-bottom: 10px;">
+                📧 Email: info@elimuyangu.co.ke<br>
+                📱 WhatsApp: <a href="https://wa.me/254700000000" style="color:#25D366;" target="_blank">+254 700 000 000</a><br>
+                📍 Nairobi, Kenya
+            </p>
+            
+            <p style="font-size: 0.8rem; color: #888; margin-bottom: 20px;">
+                Aligning with Kenya Vision 2030 & National Education Strategic Plan 2023-2027.
+            </p>
+
+            <!-- Disclaimer about AI -->
+            <div style="border-top: 1px solid #444; padding-top: 20px; margin-top: 20px;">
+                <p style="font-size: 0.75rem; color: #aaa; max-width: 600px; margin: 0 auto;">
+                    <em>Disclaimer: At Elimu Yangu Digital, we believe AI is a tool to augment human potential, not replace it. The OIAI system is designed to support human mentors by handling routine queries, freeing up our amazing human teachers to provide the emotional intelligence and role modeling that is crucial for youth development.</em>
+                </p>
+            </div>
+            
+            <p style="margin-top: 20px; font-size: 0.8rem;">
+                &copy; 2026 Elimu Yangu Digital. All Rights Reserved.
+            </p>
+        </div>
+        <!-- Simple Language Switcher -->
+<div id="lang-toggle" style="position:absolute; top:10px; right:10px;">
+    <button onclick="setLang('en')">EN</button> | 
+    <button onclick="setLang('sw')">SW</button>
+</div>
+
+<script>
+const translations = {
+    "sw": {
+        "welcome": "Karibu NPK",
+        "login": "Ingia",
+        "donate": "Changa"
+    }
+};
+
+function setLang(lang) {
+    localStorage.setItem('npk_lang', lang);
+    document.querySelectorAll('[data-en]').forEach(el => {
+        if(lang === 'sw') el.innerText = translations.sw[el.dataset.en] || el.innerText;
+        else el.innerText = el.dataset.en;
+    });
+}
+
+// Run on load
+window.onload = () => setLang(localStorage.getItem('npk_lang') || 'en');
+</script>
+    </footer>
+
+    <!-- FLOATING AI CHATBOT BUTTON -->
+    <div id="chatbot-btn" onclick="toggleChatbot()" 
+         title="Chat with OIAI"
+         style="position:fixed;bottom:24px;right:24px;z-index:9999;cursor:pointer;width:60px;height:60px;
+                background:linear-gradient(135deg,#6366f1,#ec4899);border-radius:50%;
+                box-shadow:0 4px 16px rgba(99,102,241,0.45);display:flex;align-items:center;justify-content:center;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" 
+             fill="none" stroke="white" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+    </div>
+
+    <!-- CHATBOT WINDOW -->
+    <div id="chatbot-window" 
+         style="display:none;position:fixed;bottom:96px;right:24px;z-index:9998;
+                width:360px;height:520px;background:white;border-radius:18px;
+                box-shadow:0 8px 32px rgba(0,0,0,0.18);overflow:hidden;
+                display:none;flex-direction:column;">
+
+        <!-- Header -->
+        <div style="background:linear-gradient(135deg,#6366f1,#ec4899);color:white;
+                    padding:16px;display:flex;align-items:center;gap:12px;flex-shrink:0;">
+            <div style="width:42px;height:42px;background:rgba(255,255,255,0.2);border-radius:50%;
+                        display:flex;align-items:center;justify-content:center;font-size:1.3rem;">🤖</div>
+            <div>
+                <div style="font-weight:700;font-size:1rem;">AI Chatbot</div>
+                <div style="font-size:0.75rem;opacity:0.85;">● Online</div>
+            </div>
+            <button onclick="toggleChatbot()" 
+                    style="margin-left:auto;background:rgba(255,255,255,0.2);border:none;
+                           color:white;width:30px;height:30px;border-radius:50%;cursor:pointer;
+                           font-size:1.1rem;display:flex;align-items:center;justify-content:center;">✕</button>
+        </div>
+
+        <!-- Messages area -->
+        <div id="chat-messages" 
+             style="flex:1;overflow-y:auto;padding:16px;background:#f9fafb;display:flex;flex-direction:column;gap:10px;">
+            <div style="background:white;padding:12px 15px;border-radius:14px 14px 14px 4px;
+                        max-width:85%;box-shadow:0 2px 5px rgba(0,0,0,0.06);font-size:0.9rem;line-height:1.5;">
+                👋 Hi! I'm your AI chatbot assistant. Ask me about any subject — Maths, English, Science, Kiswahili and more!
+            </div>
+        </div>
+
+        <!-- Input -->
+        <div style="padding:12px 14px;background:white;border-top:1px solid #e5e7eb;flex-shrink:0;display:flex;gap:8px;">
+            <input id="chat-input" type="text" placeholder="Type a question…"
+                   style="flex:1;padding:10px 14px;border:2px solid #e5e7eb;border-radius:22px;
+                          font-size:0.88rem;outline:none;font-family:inherit;"
+                   onkeydown="if(event.key==='Enter'){event.preventDefault();sendChatMessage();}">
+            <button onclick="sendChatMessage()"
+                    style="padding:10px 18px;background:linear-gradient(135deg,#6366f1,#ec4899);
+                           color:white;border:none;border-radius:22px;cursor:pointer;
+                           font-weight:700;font-size:0.88rem;white-space:nowrap;">Send</button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // ---- Mobile nav ----
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // ---- Smooth scroll ----
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const id = this.getAttribute('href');
+                if (id === '#') return;
+                const el = document.querySelector(id);
+                if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+            });
+        });
+
+        // ---- Scroll reveal ----
+        document.querySelectorAll('.program-card, .story-card, .tech-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(40px)';
+            el.style.transition = 'all 0.5s ease-out';
+        });
+        window.addEventListener('scroll', () => {
+            document.querySelectorAll('.program-card, .story-card, .tech-item').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // ---- Language switcher ----
+        function setLanguage(lang) {
+            localStorage.setItem('elimu_lang', lang);
+            location.reload();
+        }
+        
+        // ---- Theme support ----
+        function applyThemeFromSettings() {
+            const savedTheme = localStorage.getItem('elimu_theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.documentElement.style.setProperty('--primary', '#818cf8');
+                document.documentElement.style.setProperty('--bg-off-white', '#111827');
+                document.documentElement.style.setProperty('--white', '#1f2937');
+                document.documentElement.style.setProperty('--text-dark', '#f9fafb');
+                document.documentElement.style.setProperty('--text-light', '#9ca3af');
+                document.body.style.backgroundColor = '#111827';
+                document.body.style.color = '#f9fafb';
+            }
+        }
+        
+        window.addEventListener('DOMContentLoaded', function() {
+            const currentLang = localStorage.getItem('elimu_lang') || 'en';
+            if (currentLang === 'sw' && typeof applyTranslations === 'function') applyTranslations();
+            
+            // Apply theme settings
+            applyThemeFromSettings();
+        });
+
+        // ---- CHATBOT ----
+        let chatOpen = false;
+        let chatHistory = [];
+
+        function toggleChatbot() {
+            const win = document.getElementById('chatbot-window');
+            chatOpen = !chatOpen;
+            win.style.display = chatOpen ? 'flex' : 'none';
+            if (chatOpen) document.getElementById('chat-input').focus();
+        }
+
+        function escapeHtml(text) {
+            const d = document.createElement('div');
+            d.appendChild(document.createTextNode(text));
+            return d.innerHTML;
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const messagesDiv = document.getElementById('chat-messages');
+            const message = input.value.trim();
+            if (!message) return;
+
+            // User bubble
+            const userBubble = document.createElement('div');
+            userBubble.style.cssText = 'text-align:right;';
+            userBubble.innerHTML = `<span style="display:inline-block;background:linear-gradient(135deg,#6366f1,#ec4899);
+                color:white;padding:10px 14px;border-radius:14px 14px 4px 14px;max-width:80%;
+                font-size:0.9rem;line-height:1.4;">${escapeHtml(message)}</span>`;
+            messagesDiv.appendChild(userBubble);
+            input.value = '';
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+            chatHistory.push({ role: 'user', content: message });
+
+            // Typing indicator
+            const typingId = 'typing-' + Date.now();
+            const typing = document.createElement('div');
+            typing.id = typingId;
+            typing.innerHTML = `<div style="background:white;padding:10px 14px;border-radius:14px 14px 14px 4px;
+                max-width:80%;box-shadow:0 2px 5px rgba(0,0,0,0.06);font-size:0.85rem;color:#9ca3af;font-style:italic;">
+                OIAI is thinking…</div>`;
+            messagesDiv.appendChild(typing);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+            fetch('http://127.0.0.1:8000/api/v1/ai/chat/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: message, history: chatHistory.slice(-6) })
+            })
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById(typingId)?.remove();
+                const reply = data.response || data.error || 'Sorry, I could not get a response.';
+                chatHistory.push({ role: 'assistant', content: reply });
+                if (chatHistory.length > 20) chatHistory = chatHistory.slice(-20);
+
+                const aiBubble = document.createElement('div');
+                aiBubble.innerHTML = `<div style="background:white;padding:10px 14px;
+                    border-radius:14px 14px 14px 4px;max-width:85%;
+                    box-shadow:0 2px 5px rgba(0,0,0,0.06);font-size:0.9rem;line-height:1.5;">
+                    ${escapeHtml(reply).replace(/\n/g,'<br>')}</div>`;
+                messagesDiv.appendChild(aiBubble);
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            })
+            .catch(() => {
+                document.getElementById(typingId)?.remove();
+                const errBubble = document.createElement('div');
+                errBubble.innerHTML = `<div style="background:white;padding:10px 14px;
+                    border-radius:14px 14px 14px 4px;max-width:85%;
+                    box-shadow:0 2px 5px rgba(0,0,0,0.06);font-size:0.9rem;color:#ef4444;">
+                    ⚠️ Could not reach AI. Make sure the server is running.</div>`;
+                messagesDiv.appendChild(errBubble);
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            });
+        }
+    </script>
+    <script src="translations.js"></script>
+</body>
+</html>
